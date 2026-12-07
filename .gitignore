@@ -1,0 +1,36 @@
+# Python environments
+.venv/
+.venv313/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Backups and generated model files
+backups/
+*.joblib
+*.pkl
+*.pickle
+
+# Local logs
+*.log
+
+# Dataset (review licensing before publishing)
+amazon_cells_labelled.txt
+
+# Allow original production model artifacts
+!model.joblib
+!vectorizer.joblib
