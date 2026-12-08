@@ -1,5 +1,12 @@
 import nltk
 import re
+from pathlib import Path
+
+# Register the project's NLTK data directory.
+BASE_DIR = Path(__file__).resolve().parent
+NLTK_DATA_DIR = BASE_DIR / "nltk_data"
+
+nltk.data.path.insert(0, str(NLTK_DATA_DIR))
 
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
@@ -18,7 +25,11 @@ def download_nltk_resources():
     ]
 
     for resource in resources:
-        nltk.download(resource, quiet=True)
+        nltk.download(
+            resource,
+            download_dir=str(NLTK_DATA_DIR),
+            quiet=True
+        )
 
 
 def process_review(review):
